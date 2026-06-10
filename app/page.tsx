@@ -8,6 +8,7 @@ import {
   DeliveriesTable,
   Filters,
   DelayPieChart,
+  CriticalPopup,
 } from "@/components/index";
 import Header from "@/components/Header";
 import { useState } from "react";
@@ -28,7 +29,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#f5f7fb] text-black">
       <Header />
-
+      <CriticalPopup deliveries={filteredDeliveries} />
       <div className="mx-auto max-w-7xl space-y-6 p-6">
         {/* KPIs */}
         <Filters

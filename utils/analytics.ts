@@ -117,3 +117,15 @@ export function getDelayPieData(deliveries: Delivery[]) {
     { status: "Atrasadas", value: delayed },
   ];
 }
+
+export function getTopCriticalDelivery(deliveries: Delivery[]) {
+  const delayed = deliveries
+    .filter(d => d.dias_reais > d.prazo_dias)
+    .map(d => ({
+      ...d,
+      atraso: d.dias_reais - d.prazo_dias,
+    }))
+    .sort((a, b) => b.atraso - a.atraso);
+
+  return delayed[0] || null;
+}
